@@ -1,10 +1,11 @@
 const express = require("express");
 const path = require("path");
 const fs = require("fs");
-
+const cors = require("cors");
 const app = express();
 const PORT = 5000;
 
+app.use(cors());
 app.use("/photos", express.static(path.join(__dirname, "photos")));
 
 app.get("/image/:name", (req, res) => {
